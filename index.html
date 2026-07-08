@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مؤسسة قديري مطال لبيع حديد البناء | تلمسان</title>
+    <style>
+        /* --- 1. الإعدادات العامة والمتغيرات --- */
+        :root {
+            --primary-color: #1e3a8a; /* أزرق حديدي احترافي */
+            --secondary-color: #d97706; /* برتقالي إنشائي للتميز */
+            --accent-color: #059669;
+            --bg-light: #f3f4f6;
+            --text-dark: #1f2937;
+            --text-muted: #4b5563;
+            --white: #ffffff;
+            --transition: all 0.3s ease;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- 2. الشريط العلوي والهيدر --- */
+        .top-bar {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 10px 0;
+            font-size: 14px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo h1 {
+            color: var(--primary-color);
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        .cart-icon-container {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-icon-container svg {
+            width: 30px;
+            height: 30px;
+            fill: var(--primary-color);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--secondary-color);
+            color: var(--white);
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        /* --- 3. البانر الرئيسي --- */
+        .hero {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: var(--white);
+            padding: 70px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hero h2 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        .hero-btn {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 12px 35px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .hero-btn:hover {
+            background-color: #b45309;
+        }
+
+        /* --- 4. أدوات التحكم --- */
+        .controls-section {
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            background: var(--white);
+            padding: 15px;
+            border-radius: 6px;
+            box-shadow: var(--shadow);
+        }
+
+        .search-box input, .filter-box select {
+            padding: 10px 15px;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            font-size: 15px;
+            width: 100%;
+        }
+
+        .search-box { flex: 2; min-width: 250px; }
+        .filter-box { flex: 1; min-width: 150px; }
+
+        /* --- 5. شبكة المنتجات --- */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #e5e7eb;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 180px;
+            background-color: #f3f4f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .product-image svg {
+            width: 60px;
+            height: 60px;
+            fill: #9ca3af;
+        }
+
+        .product-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .product-price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .add-to-cart-btn {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* --- 6. السلة الجانبية --- */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            left: -400px;
+            width: 400px;
+            height: 100%;
+            background-color: var(--white);
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            z-index: 2000;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.active { left: 0; }
+
+        .cart-header {
+            padding: 20px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .cart-items-container {
+            padding: 20px;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        .cart-item-details { flex-grow: 1; }
+
+        .qty-btn {
+            background-color: #e5e7eb;
+            border: none;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+        }
+
+        .cart-footer {
+            padding: 20px;
+            background-color: #f9fafb;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background-color: var(--accent-color);
+            color: var(--white);
+            border: none;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .cart-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5); z-index: 1500; display: none;
+        }
+
+        .cart-overlay.active { display: block; }
+
+        /* --- 7. الفوتر --- */
+        footer {
+            background-color: #111827;
+            color: #eaedf2;
+            padding: 40px 0 20px 0;
+            margin-top: 50px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #374151;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .main-header { flex-direction: column; gap: 15px; }
+            .cart-sidebar { width: 100%; left: -100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        مؤسسة قديري مطال ترحب بكم - أسعار جد مغرية وتنافسية لحديد البناء والملحقات
+    </div>
+
+    <header>
+        <div class="container main-header">
+            <div class="logo">
+                <h1>قديري<span> مطال</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#">الرئيسية</a></li>
+                    <li><a href="#products-section">منتجاتنا</a></li>
+                    <li><a href="#contact-section">اتصل بنا</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <div class="cart-icon-container" id="cart-trigger">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+                    </svg>
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h2>حديد بناء عالي الجودة بأفضل الأسعار</h2>
+            <p>مؤسستنا توفر لكم كل مستلزمات البناء من حديد بمختلف المقاسات والملحقات في تلمسان</p>
+            <a href="#products-section" class="hero-btn">تصفح السلع المتاحة</a>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="controls-section">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="ابحث عن منتج (مثال: حديد 12)...">
+            </div>
+            <div class="filter-box">
+                <select id="category-filter">
+                    <option value="all">كل السلع</option>
+                    <option value="iron">حديد بناء</option>
+                    <option value="accessories">ملحقات ولوازم</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <main class="container" id="products-section">
+        <div class="products-grid" id="products-grid">
+            <!-- المنتجات تولد ديناميكياً -->
+        </div>
+    </main>
+
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>قائمة السلع المختارة للتسعير</h3>
+            <button class="close-cart" id="close-cart">&times;</button>
+        </div>
+        <div class="cart-items-container" id="cart-items-container"></div>
+        <div class="cart-footer">
+            <div style="display:flex; justify-content:space-between; font-weight:bold; margin-bottom:15px; font-size:18px;">
+                <span>الإجمالي التقديري:</span>
+                <span id="cart-total-amount">0 دج</span>
+            </div>
+            <button class="checkout-btn" onclick="checkoutAlert()">تأكيد الطلبية عبر الهاتف</button>
+        </div>
+    </div>
+
+    <footer id="contact-section">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>مؤسسة قديري مطال</h4>
+                <p>وجهتكم الموثوقة لشراء حديد البناء ومستلزماته بأثمان جد مغرية في المنطقة.</p>
+            </div>
+            <div class="footer-col">
+                <h4>الموقع والعنوان</h4>
+                <p>ولاية تلمسان، دائرة سبدو، طريق العريشة.</p>
+            </div>
+            <div class="footer-col">
+                <h4>اتصل بنا مباشرة</h4>
+                <p style="font-size: 18px; font-weight: bold; color: var(--secondary-color);">الهاتف: 213666885988+</p>
+                <p>متاحون لتلقي طلباتكم واستفساراتكم على مدار اليوم.</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 قديري مطال لبيع حديد البناء. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script>
+        // داتا السلع المحددة من طرفك (الأسعار هنا تقريبية استرشادية ويمكن تعديلها)
+        const productsData = [
+            { id: 1, title: "حديد البناء حجم 6 مم", price: 110, category: "iron" },
+            { id: 2, title: "حديد البناء حجم 8 مم", price: 140, category: "iron" },
+            { id: 3, title: "حديد البناء حجم 12 مم", price: 210, category: "iron" },
+            { id: 4, title: "الأتريي (Les Étriers) بأحجام مختلفة", price: 45, category: "accessories" },
+            { id: 5, title: "السوليفات الإنشائية المتينة", price: 350, category: "accessories" },
+            { id: 6, title: "البانقل عالي التحمل", price: 420, category: "accessories" }
+        ];
+
+        let cart = [];
+
+        const productsGrid = document.getElementById('products-grid');
+        const searchInput = document.getElementById('search-input');
+        const categoryFilter = document.getElementById('category-filter');
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const cartOverlay = document.getElementById('cart-overlay');
+        const cartItemsContainer = document.getElementById('cart-items-container');
+        const cartCount = document.getElementById('cart-count');
+        const cartTotalAmount = document.getElementById('cart-total-amount');
+
+        function renderProducts(products) {
+            productsGrid.innerHTML = '';
+            if(products.length === 0) {
+                productsGrid.innerHTML = '<p style="grid-column:1/-1; text-align:center; padding:30px;">لم يتم العثور على نتائج.</p>';
+                return;
+            }
+            products.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-image">
+                        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">${product.title}</h3>
+                        <div class="product-price-row">
+                            <span class="product-price">سعر مغري</span>
+                            <button class="add-to-cart-btn" onclick="addToCart(${product.id})">إضافة للطلب</button>
+                        </div>
+                    </div>
+                `;
+                productsGrid.appendChild(card);
+            });
+        }
+
+        function filterProducts() {
+            const txt = searchInput.value.toLowerCase();
+            const cat = categoryFilter.value;
+            const filtered = productsData.filter(p => {
+                return p.title.toLowerCase().includes(txt) && (cat === 'all' || p.category === cat);
+            });
+            renderProducts(filtered);
+        }
+
+        function addToCart(id) {
+            const prod = productsData.find(p => p.id === id);
+            const item = cart.find(c => c.id === id);
+            if(item) { item.quantity++; } else { cart.push({...prod, quantity: 1}); }
+            updateCart();
+            cartSidebar.classList.add('active');
+            cartOverlay.classList.add('active');
+        }
+
+        function changeQty(id, act) {
+            const item = cart.find(c => c.id === id);
+            if(!item) return;
+            if(act === 'up') item.quantity++;
+            else { item.quantity--; if(item.quantity <= 0) cart = cart.filter(c => c.id !== id); }
+            updateCart();
+        }
+
+        function updateCart() {
+            cartItemsContainer.innerHTML = '';
+            let count = 0;
+            cart.forEach(item => {
+                count += item.quantity;
+                const div = document.createElement('div');
+                div.className = 'cart-item';
+                div.innerHTML = `
+                    <div class="cart-item-details">
+                        <div style="font-weight:bold;">${item.title}</div>
+                        <div style="margin-top:5px;">
+                            <button class="qty-btn" onclick="changeQty(${item.id}, 'down')">-</button>
+                            <span style="margin:0 10px;">${item.quantity}</span>
+                            <button class="qty-btn" onclick="changeQty(${item.id}, 'up')">+</button>
+                        </div>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(div);
+            });
+            cartCount.textContent = count;
+        }
+
+        function checkoutAlert() {
+            alert('يرجى التواصل مباشرة مع مؤسسة قديري مطال لإتمام الطلب على الرقم التالي لضمان أفضل الأسعار الحالية: 213666885988+');
+        }
+
+        document.getElementById('cart-trigger').addEventListener('click', () => { cartSidebar.classList.add('active'); cartOverlay.classList.add('active'); });
+        document.getElementById('close-cart').addEventListener('click', () => { cartSidebar.classList.remove('active'); cartOverlay.classList.remove('active'); });
+        cartOverlay.addEventListener('click', () => { cartSidebar.classList.remove('active'); cartOverlay.classList.remove('active'); });
+        searchInput.addEventListener('input', filterProducts);
+        categoryFilter.addEventListener('change', filterProducts);
+
+        window.addEventListener('DOMContentLoaded', () => renderProducts(productsData));
+    </script>
+</body>
+</html>
